@@ -247,3 +247,10 @@ a { color: inherit; }
   .section { padding: 64px 0; }
   .toc ol { columns: 1; }
 }
+/* ---------- Simplified partnership section + disclosure ---------- */
+.checks.two-col { gap: 16px 40px; }
+.hero-note { font-size: .85rem !important; color: #9AAAC0 !important; margin: 18px 0 0 !important; }
+.hero-note a { color: #9FD9C2; }
+.cta-note { font-size: .85rem; color: #B5C3D6 !important; max-width: 640px; margin: 28px auto 0 !important; line-height: 1.55; }
+.cta-note strong { color: var(--white); }
+@media (min-width: 720px) { .checks.two-col { grid-template-columns: 1fr 1fr; } }
