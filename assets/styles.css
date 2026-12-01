@@ -254,3 +254,80 @@ a { color: inherit; }
 .cta-note { font-size: .85rem; color: #B5C3D6 !important; max-width: 640px; margin: 28px auto 0 !important; line-height: 1.55; }
 .cta-note strong { color: var(--white); }
 @media (min-width: 720px) { .checks.two-col { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Hero: Shopify sales screenshots background ---------- */
+.hero-shots {
+  position: absolute; top: 0; bottom: 0; right: 0;
+  width: 58%; z-index: 0; pointer-events: none;
+}
+.hero-shots::after {               /* fade into navy so the text stays readable */
+  content: ""; position: absolute; inset: 0; z-index: 10;
+  background:
+    linear-gradient(90deg, var(--navy) 0%, rgba(16,43,80,.8) 20%, rgba(16,43,80,.2) 55%, rgba(16,43,80,.05) 100%),
+    linear-gradient(0deg, var(--navy) 0%, rgba(16,43,80,0) 25%);
+}
+.hero-shots .shot {
+  position: absolute; width: 300px; height: auto;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.08);
+  animation: shot-float 9s ease-in-out infinite;
+}
+.shot-1 { top: 9%;  right: 30%; transform: rotate(-6deg); z-index: 2; }
+.shot-2 { top: 4%;  right: 4%;  transform: rotate(4deg);  animation-delay: -2s; }
+.shot-3 { top: 50%; right: 22%; transform: rotate(3deg);  z-index: 3; animation-delay: -4s; }
+.shot-4 { top: 56%; right: -3%; transform: rotate(-4deg); animation-delay: -6s; }
+@keyframes shot-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-shots .shot { animation: none; } }
+
+@media (max-width: 1100px) {
+  .hero-shots .shot { width: 250px; }
+}
+@media (max-width: 880px) {        /* tablets & phones: faint full-width background */
+  .hero-shots { width: 100%; }
+  .hero-shots::after { background: rgba(16,43,80,.86); }
+  .hero-shots .shot { width: 210px; }
+  .shot-1 { top: 4%;  right: 46%; }
+  .shot-2 { top: 8%;  right: -6%; }
+  .shot-3 { top: 48%; right: 30%; }
+  .shot-4 { top: 60%; right: -10%; }
+}
+
+/* ---------- Tagline with prominent $1,000 ---------- */
+.hero p.hero-tagline {
+  font-size: clamp(1.15rem, 2.3vw, 1.4rem); line-height: 1.5;
+  color: #C9D4E3; max-width: 640px; margin: 0 0 38px;
+}
+.tag-amt {
+  display: inline-block; white-space: nowrap;
+  font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 700; line-height: 1.05;
+  letter-spacing: -.035em; color: #6FE0B3;
+  text-shadow: 0 6px 30px rgba(46,155,114,.35);
+  margin: 0 4px;
+}
+.tag-per { font-size: .38em; letter-spacing: 0; color: #C9D4E3; font-weight: 600; margin-left: 2px; }
+.tag-per sup { font-size: .7em; color: #9FD9C2; }
+
+/* ---------- Hero points: more prominent ---------- */
+.hero .hero-points {
+  gap: 12px; margin: 36px 0 0; max-width: 760px;
+  font-size: 1rem; color: var(--white); font-weight: 600;
+}
+.hero .hero-points li {
+  gap: 10px; padding: 10px 18px 10px 10px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px; line-height: 1.35;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.hero .hero-points svg {
+  width: 26px; height: 26px; padding: 5px;
+  background: var(--green); color: var(--white);
+  border-radius: 50%; stroke-width: 3;
+}
+@media (max-width: 720px) {
+  .hero .hero-points { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero .hero-points li { border-radius: 14px; font-size: .95rem; }
+}
