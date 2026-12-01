@@ -6,6 +6,6 @@
  *   If left empty, the buttons open an email to contactEmail instead.
  */
 window.PARTNERPATH_CONFIG = {
-  inquiryUrl: "",
+  inquiryUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc1_u0K342GqBvXZQsCJ49bl3yHd0kGJ9lf39aN77waiVbDYA/viewform",
   contactEmail: "omar@leanops.com"
 };
